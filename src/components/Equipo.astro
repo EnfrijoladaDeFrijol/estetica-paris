@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import aliImg from '../assets/images/equipo/ali.png';
 import noseImg from '../assets/images/equipo/nose.png';
 import oliviaImg from '../assets/images/equipo/olivia.png';
 
@@ -9,11 +8,6 @@ const team = [
         name: "Alejandrino",
         image: null, // Agrega su variable de imagen cuando la tengas
         description: "Dueño. Dedicado al arte de la alta peluquería."
-    },
-    {
-        name: "Alison",
-        image: aliImg,
-        description: "Estilista integral. Domina cortes, colorimetría, peinado, maquillaje y uñas."
     },
     {
         name: "Nathaly",
@@ -69,7 +63,7 @@ const team = [
             <div id="teamFadeLeft" class="absolute -left-6 top-0 bottom-0 w-12 bg-gradient-to-r from-[#111110] to-transparent z-10 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
             <div id="teamFadeRight" class="absolute -right-6 top-0 bottom-0 w-12 bg-gradient-to-l from-[#111110] to-transparent z-10 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
 
-            <div id="teamTrack" class="team-scroll flex gap-5 lg:gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-6 px-6 sm:-mx-2 sm:px-2">
+            <div id="teamTrack" class="team-scroll flex lg:justify-center gap-5 lg:gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-6 px-6 sm:-mx-2 sm:px-2">
             {team.map((member, index) => (
                 <div 
                     class="team-card group relative rounded-2xl overflow-hidden cursor-pointer snap-center shrink-0 w-[280px] sm:w-[300px] flex flex-col h-auto"
