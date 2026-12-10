@@ -21,14 +21,14 @@ const fila1 = galeriaItems.slice(0, mitad);
 const fila2 = galeriaItems.slice(mitad);
 ---
 
-<section class="relative py-20 md:py-28 overflow-hidden section-glow-top" id="galeria">
+<section class="relative py-14 md:py-28 overflow-hidden section-glow-top" id="galeria">
 
     <!-- Título de sección -->
-    <div class="px-6 md:px-0 max-w-6xl mx-auto text-center mb-8 md:mb-12" data-aos="fade-up">
-        <h2 class="text-4xl md:text-5xl lg:text-6xl text-gradient leading-tight mb-5">
+    <div class="px-6 md:px-0 max-w-6xl mx-auto text-center mb-6 md:mb-12" data-aos="fade-up">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-gradient leading-tight mb-3 md:mb-5">
             Nuestro Trabajo
         </h2>
-        <p class="text-gray-400 max-w-xl mx-auto text-base md:text-lg font-light leading-relaxed">
+        <p class="text-gray-400 max-w-xl mx-auto text-sm md:text-lg font-light leading-relaxed">
             Cada corte es una pieza única. Descubre el nivel de detalle y precisión que nos distingue.
         </p>
     </div>
@@ -39,41 +39,49 @@ const fila2 = galeriaItems.slice(mitad);
         <!-- Fila 1 — se mueve a la izquierda -->
         <div class="carousel-row" id="carouselRow1">
             <div class="carousel-track track-left">
-                {/* Set original + duplicados para loop infinito */}
-                {[...fila1, ...fila1, ...fila1].map((item, i) => (
-                    <div class={`carousel-tile ${i % 3 === 0 ? 'tile-wide' : i % 5 === 0 ? 'tile-tall' : ''}`}>
-                        <Image
-                            src={item.src}
-                            alt={item.titulo}
-                            width={500}
-                            height={400}
-                            format="webp"
-                            quality={80}
-                            class="carousel-tile-img"
-                        />
-                        <div class="carousel-tile-glow"></div>
-                    </div>
-                ))}
+                {/* 2 copias exactas (>3,000px cada una en desktop/ultra-wide) para loop -50% sin cortes */}
+                {[0, 1].map((copy) =>
+                    fila1.map((item, idx) => (
+                        <div class={`carousel-tile ${idx % 3 === 0 ? 'tile-wide' : idx % 5 === 0 ? 'tile-tall' : ''}`} aria-hidden={copy === 1 ? 'true' : undefined}>
+                            <Image
+                                src={item.src}
+                                alt={copy === 0 ? item.titulo : ''}
+                                width={380}
+                                height={304}
+                                format="webp"
+                                quality={75}
+                                loading="lazy"
+                                decoding="async"
+                                class="carousel-tile-img"
+                            />
+                            <div class="carousel-tile-glow"></div>
+                        </div>
+                    ))
+                )}
             </div>
         </div>
 
         <!-- Fila 2 — se mueve a la derecha (dirección opuesta) -->
         <div class="carousel-row" id="carouselRow2">
             <div class="carousel-track track-right">
-                {[...fila2, ...fila2, ...fila2].map((item, i) => (
-                    <div class={`carousel-tile ${i % 4 === 0 ? 'tile-wide' : i % 3 === 1 ? 'tile-tall' : ''}`}>
-                        <Image
-                            src={item.src}
-                            alt={item.titulo}
-                            width={500}
-                            height={400}
-                            format="webp"
-                            quality={80}
-                            class="carousel-tile-img"
-                        />
-                        <div class="carousel-tile-glow"></div>
-                    </div>
-                ))}
+                {[0, 1].map((copy) =>
+                    fila2.map((item, idx) => (
+                        <div class={`carousel-tile ${idx % 4 === 0 ? 'tile-wide' : idx % 3 === 1 ? 'tile-tall' : ''}`} aria-hidden={copy === 1 ? 'true' : undefined}>
+                            <Image
+                                src={item.src}
+                                alt={copy === 0 ? item.titulo : ''}
+                                width={380}
+                                height={304}
+                                format="webp"
+                                quality={75}
+                                loading="lazy"
+                                decoding="async"
+                                class="carousel-tile-img"
+                            />
+                            <div class="carousel-tile-glow"></div>
+                        </div>
+                    ))
+                )}
             </div>
         </div>
 
@@ -83,7 +91,7 @@ const fila2 = galeriaItems.slice(mitad);
     </div>
 
     <!-- CTA — Ver galería completa -->
-    <div class="px-6 md:px-0 text-center mt-8 md:mt-12" data-aos="fade-up" data-aos-delay="200">
+    <div class="px-6 md:px-0 text-center mt-6 md:mt-12" data-aos="fade-up" data-aos-delay="200">
         <a href="/galeria" class="glass-btn">
             <span>Ver Galería Completa</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -120,6 +128,7 @@ const fila2 = galeriaItems.slice(mitad);
     .carousel-track {
         display: flex;
         gap: 0.5rem;
+        padding-right: 0.5rem;
         width: max-content;
         will-change: transform;
     }
@@ -134,11 +143,11 @@ const fila2 = galeriaItems.slice(mitad);
 
     @keyframes scrollLeft {
         0% { transform: translateX(0); }
-        100% { transform: translateX(-33.333%); }
+        100% { transform: translateX(-50%); }
     }
 
     @keyframes scrollRight {
-        0% { transform: translateX(-33.333%); }
+        0% { transform: translateX(-50%); }
         100% { transform: translateX(0); }
     }
 
@@ -216,20 +225,20 @@ const fila2 = galeriaItems.slice(mitad);
        RESPONSIVE — Tamaños adaptativos
        ══════════════════════════════════════ */
 
-    /* Móvil: tiles más grandes (Ajustado) */
+    /* Móvil: tiles compactos y equilibrados */
     @media (max-width: 639px) {
         .carousel-tile {
-            width: 190px;
-            height: 140px;
+            width: 145px;
+            height: 110px;
             border-radius: 0.7rem;
         }
 
         .carousel-tile.tile-wide {
-            width: 260px;
+            width: 205px;
         }
 
         .carousel-tile.tile-tall {
-            height: 160px;
+            height: 125px;
         }
 
         .carousel-fade-left,
@@ -287,6 +296,7 @@ const fila2 = galeriaItems.slice(mitad);
 
         .carousel-track {
             gap: 0.65rem;
+            padding-right: 0.65rem;
         }
     }
 

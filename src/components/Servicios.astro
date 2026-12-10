@@ -1,7 +1,19 @@
 ---
 import ServiceCard from './ServiceCard.astro';
+import corteHImg from '../assets/images/ejemplos/corte_h.jpg';
+import corteDImg from '../assets/images/ejemplos/corte_d.jpg';
+import arregloBarbaImg from '../assets/images/ejemplos/arreglo_barba.jpg';
+import balayageImg from '../assets/images/ejemplos/balayage.jpg';
+import rayosImg from '../assets/images/ejemplos/rayos.jpg';
+import tinteOrganicoImg from '../assets/images/ejemplos/tinte.png';
+import tinteImg from '../assets/images/ejemplos/tinte.jpg';
+import tratamientoImg from '../assets/images/ejemplos/tratamiento.jpg';
+import planchadoImg from '../assets/images/ejemplos/planchado.jpg';
+import manicureImg from '../assets/images/ejemplos/manicure.jpg';
+import pedicureImg from '../assets/images/ejemplos/pedicure.jpg';
+import gelishImg from '../assets/images/ejemplos/gelish.jpg';
 ---
-<section class="relative py-28 md:py-36 px-4 sm:px-14 md:px-20 lg:px-24 xl:px-12 overflow-hidden section-glow-top" id="servicios">
+<section class="relative py-16 md:py-36 px-4 sm:px-14 md:px-20 lg:px-24 xl:px-12 overflow-hidden section-glow-top" id="servicios">
     
     <!-- Ambient gold glow for section -->
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[#d4af37]/[0.02] rounded-full svc-ambient-glow pointer-events-none"></div>
@@ -11,11 +23,11 @@ import ServiceCard from './ServiceCard.astro';
         <!-- ═══════════════════════════════════════
              HEADER — Premium Section Title
              ═══════════════════════════════════════ -->
-        <div class="text-center mb-20" data-aos="fade-up">
+        <div class="text-center mb-10 md:mb-20" data-aos="fade-up">
             <!-- Decorative top accent -->
-            <div class="flex items-center justify-center gap-3 mb-6">
+            <div class="flex items-center justify-center gap-3 mb-4 md:mb-6">
                 <div class="w-6 sm:w-10 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]/50"></div>
-                <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold text-gradient leading-tight whitespace-nowrap">Nuestros Servicios</h2>
+                <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold text-gradient leading-tight sm:whitespace-nowrap">Nuestros Servicios</h2>
                 <div class="w-6 sm:w-10 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]/50"></div>
             </div>
             
@@ -27,14 +39,14 @@ import ServiceCard from './ServiceCard.astro';
         <!-- ═══════════════════════════════════════
              BARRA DE PESTAÑAS (Tabs) — Premium
              ═══════════════════════════════════════ -->
-        <div class="tabs-wrapper relative mb-14" data-aos="fade-up" data-aos-delay="100">
+        <div class="tabs-wrapper relative mb-8 md:mb-14" data-aos="fade-up" data-aos-delay="100">
 
             <!-- Scroll container Tabs -->
             <div id="tabsScrollContainer" class="overflow-x-auto hide-scroll scroll-smooth snap-x snap-mandatory">
-                <nav class="tabs-nav flex items-center justify-center gap-2 sm:gap-3 min-w-max py-4 px-10 sm:px-12" role="tablist" aria-label="Categorías de servicios">
+                <nav class="tabs-nav flex items-center justify-center gap-2 sm:gap-3 min-w-max py-2.5 sm:py-4 px-10 sm:px-12" role="tablist" aria-label="Categorías de servicios">
                     <!-- Tab: Peluquería -->
-                    <button role="tab" aria-selected="true" aria-controls="panel-peluqueria" id="tab-peluqueria" data-tab="peluqueria" class="svc-tab active snap-center group relative px-5 sm:px-7 py-3.5 text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
-                        <span class="relative z-10 flex items-center gap-2.5">
+                    <button role="tab" aria-selected="true" aria-controls="panel-peluqueria" id="tab-peluqueria" data-tab="peluqueria" class="svc-tab active snap-center group relative px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
+                        <span class="relative z-10 flex items-center gap-2 sm:gap-2.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path>
                             </svg>
@@ -42,8 +54,8 @@ import ServiceCard from './ServiceCard.astro';
                         </span>
                     </button>
                     <!-- Tab: Colorimetría -->
-                    <button role="tab" aria-selected="false" aria-controls="panel-colorimetria" id="tab-colorimetria" data-tab="colorimetria" class="svc-tab snap-center group relative px-5 sm:px-7 py-3.5 text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
-                        <span class="relative z-10 flex items-center gap-2.5">
+                    <button role="tab" aria-selected="false" aria-controls="panel-colorimetria" id="tab-colorimetria" data-tab="colorimetria" class="svc-tab snap-center group relative px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
+                        <span class="relative z-10 flex items-center gap-2 sm:gap-2.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
                             </svg>
@@ -51,8 +63,8 @@ import ServiceCard from './ServiceCard.astro';
                         </span>
                     </button>
                     <!-- Tab: Uñas -->
-                    <button role="tab" aria-selected="false" aria-controls="panel-unas" id="tab-unas" data-tab="unas" class="svc-tab snap-center group relative px-5 sm:px-7 py-3.5 text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
-                        <span class="relative z-10 flex items-center gap-2.5">
+                    <button role="tab" aria-selected="false" aria-controls="panel-unas" id="tab-unas" data-tab="unas" class="svc-tab snap-center group relative px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
+                        <span class="relative z-10 flex items-center gap-2 sm:gap-2.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
                             </svg>
@@ -60,8 +72,8 @@ import ServiceCard from './ServiceCard.astro';
                         </span>
                     </button>
                     <!-- Tab: Cuidado Facial -->
-                    <button role="tab" aria-selected="false" aria-controls="panel-facial" id="tab-facial" data-tab="facial" class="svc-tab snap-center group relative px-5 sm:px-7 py-3.5 text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
-                        <span class="relative z-10 flex items-center gap-2.5">
+                    <button role="tab" aria-selected="false" aria-controls="panel-facial" id="tab-facial" data-tab="facial" class="svc-tab snap-center group relative px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-400 whitespace-nowrap rounded-xl">
+                        <span class="relative z-10 flex items-center gap-2 sm:gap-2.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
@@ -89,7 +101,7 @@ import ServiceCard from './ServiceCard.astro';
         <!-- ═══════════════════════════════════════
              PANELES DE CARRUSEL
              ═══════════════════════════════════════ -->
-        <div class="tab-panels-container relative pb-16 sm:pb-0" data-aos="fade-up" data-aos-delay="200">
+        <div class="tab-panels-container relative pb-4 sm:pb-0" data-aos="fade-up" data-aos-delay="200">
 
             <!-- Fade en los bordes para efecto de profundidad (Controlados por JS) -->
             <div id="fadeLeft" class="absolute -left-4 sm:-left-2 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-r from-[#111110] to-transparent z-10 pointer-events-none opacity-0 transition-opacity duration-300"></div>
@@ -97,11 +109,11 @@ import ServiceCard from './ServiceCard.astro';
 
             <!-- ═══ PANEL: Peluquería ═══ -->
             <div id="panel-peluqueria" role="tabpanel" aria-labelledby="tab-peluqueria" class="svc-panel" data-panel="peluqueria">
-                <div class="svc-carousel flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
+                <div class="svc-carousel flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
 
                     <!-- Card: Corte Caballeros / Fade -->
                     <ServiceCard titulo="Corte Caballeros / Fade" precio="$190 / $200" descripcion="Corte tradicional a tijera o máquina con acabado perfecto y desvanecido limpio." 
-                    imagen="/images/ejemplos/corte_h.jpg">
+                    imagen={corteHImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path>
@@ -110,7 +122,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Corte Damas -->
                     <ServiceCard titulo="Corte Damas" precio="$220" descripcion="Corte de diseño adaptado a tu estilo, con técnica precisa para resaltar tus facciones."
-                    imagen="/images/ejemplos/corte_d.jpg">
+                    imagen={corteDImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path>
@@ -119,7 +131,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Arreglo de Barba -->
                     <ServiceCard titulo="Arreglo de Barba" precio="$190" descripcion="Alineación meticulosa y perfilado de contornos con navaja clásica para un aspecto limpio."
-                    imagen="/images/ejemplos/arreglo_barba.jpg">>
+                    imagen={arregloBarbaImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
@@ -131,11 +143,11 @@ import ServiceCard from './ServiceCard.astro';
 
             <!-- ═══ PANEL: Colorimetría ═══ -->
             <div id="panel-colorimetria" role="tabpanel" aria-labelledby="tab-colorimetria" class="svc-panel hidden" data-panel="colorimetria">
-                <div class="svc-carousel flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
+                <div class="svc-carousel flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
                     
                     <!-- Card: Balayage / Color -->
                     <ServiceCard titulo="Balayage / Color" precio="$1,500" descripcion="Técnica de iluminación profesional para un degradado natural." etiqueta="Desde" 
-                    imagen="/images/ejemplos/balayage.jpg">
+                    imagen={balayageImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
@@ -144,7 +156,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Rayos -->
                     <ServiceCard titulo="Rayos" precio="$950" descripcion="Iluminación estratégica para darle dimensión y luz a tu cabello." etiqueta="Desde"
-                    imagen="/images/ejemplos/rayos.jpg">>
+                    imagen={rayosImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
@@ -153,7 +165,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Tintes (Orgánico) -->
                     <ServiceCard titulo="Tintes (Orgánico)" precio="$500" descripcion="Cobertura total o cambio de look con fórmulas de alta calidad que protegen tu cabello." etiqueta="Desde"
-                    imagen="/images/ejemplos/tinte.png">>
+                    imagen={tinteOrganicoImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
@@ -162,7 +174,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Aplicación de Tinte -->
                     <ServiceCard titulo="Aplicación de Tinte" precio="$190" descripcion="Servicio profesional de aplicación para tu tinte, asegurando un color uniforme."
-                    imagen="/images/ejemplos/tinte.jpg">
+                    imagen={tinteImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
@@ -171,7 +183,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Tratamiento Profundo -->
                     <ServiceCard titulo="Tratamiento Profundo" precio="$250" descripcion="Nutrición intensiva para restaurar la fuerza, el brillo y la suavidad de tu cabello."
-                    imagen="/images/ejemplos/tratamiento.jpg">
+                    imagen={tratamientoImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
@@ -180,7 +192,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Planchado Express -->
                     <ServiceCard titulo="Planchado Express" precio="$140" descripcion="Alisado rápido y perfecto para lucir un cabello pulido en cualquier ocasión."
-                    imagen="/images/ejemplos/planchado.jpg">
+                    imagen={planchadoImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -192,11 +204,11 @@ import ServiceCard from './ServiceCard.astro';
 
             <!-- ═══ PANEL: Uñas ═══ -->
             <div id="panel-unas" role="tabpanel" aria-labelledby="tab-unas" class="svc-panel hidden" data-panel="unas">
-                <div class="svc-carousel flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
+                <div class="svc-carousel flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
                     
                     <!-- Card: Manicure -->
                     <ServiceCard titulo="Manicure" precio="$180" descripcion="Cuidado completo de manos y cutículas con un esmaltado tradicional impecable."
-                    imagen="/images/ejemplos/manicure.jpg">
+                    imagen={manicureImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
@@ -205,7 +217,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Pedicure -->
                     <ServiceCard titulo="Pedicure" precio="$300" descripcion="Ritual de relajación y cuidado profundo para tus pies, garantizando suavidad y estética."
-                    imagen="/images/ejemplos/pedicure.jpg">
+                    imagen={pedicureImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
@@ -214,7 +226,7 @@ import ServiceCard from './ServiceCard.astro';
                     </ServiceCard>
                     <!-- Card: Gelish -->
                     <ServiceCard titulo="Gelish" precio="$130" descripcion="Aplicación de gel semipermanente para un brillo duradero y uñas perfectas por semanas."
-                    imagen="/images/ejemplos/gelish.jpg">>
+                    imagen={gelishImg}>
                         <div slot="icono" class="icon-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
@@ -226,7 +238,7 @@ import ServiceCard from './ServiceCard.astro';
 
             <!-- ═══ PANEL: Cuidado Facial ═══ -->
             <div id="panel-facial" role="tabpanel" aria-labelledby="tab-facial" class="svc-panel hidden" data-panel="facial">
-                <div class="svc-carousel flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
+                <div class="svc-carousel flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scroll items-stretch py-6 -mt-6 -mx-4 px-4 sm:-mx-2 sm:px-2">
                     
                     <!-- Card: Facial / Limpieza -->
                     <ServiceCard titulo="Facial / Limpieza" precio="$200" descripcion="Higiene profunda para renovar tu piel, eliminando impurezas y devolviendo su luminosidad natural." imagen="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=600">
@@ -240,14 +252,14 @@ import ServiceCard from './ServiceCard.astro';
             </div>
 
             <!-- ◄ Flecha Izquierda Carrusel -->
-            <button id="carouselArrowLeft" aria-label="Scroll cards left" class="carousel-arrow flex absolute left-1 sm:-left-12 md:-left-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/[0.05] backdrop-blur-[12px] backdrop-saturate-[1.4] border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.1] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
+            <button id="carouselArrowLeft" aria-label="Scroll cards left" class="carousel-arrow flex absolute left-1 sm:-left-12 md:-left-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#111110]/90 md:bg-white/[0.05] md:backdrop-blur-[12px] md:backdrop-saturate-[1.4] border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.1] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
                 </svg>
             </button>
             
             <!-- ► Flecha Derecha Carrusel -->
-            <button id="carouselArrowRight" aria-label="Scroll cards right" class="carousel-arrow flex absolute right-1 sm:-right-12 md:-right-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/[0.05] backdrop-blur-[12px] backdrop-saturate-[1.4] border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.1] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
+            <button id="carouselArrowRight" aria-label="Scroll cards right" class="carousel-arrow flex absolute right-1 sm:-right-12 md:-right-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#111110]/90 md:bg-white/[0.05] md:backdrop-blur-[12px] md:backdrop-saturate-[1.4] border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.1] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
                 </svg>
@@ -546,13 +558,13 @@ import ServiceCard from './ServiceCard.astro';
         if (carouselArrowLeft) {
             carouselArrowLeft.addEventListener('click', function() {
                 var carousel = getActiveCarousel();
-                if (carousel) carousel.scrollBy({ left: -320, behavior: 'smooth' });
+                if (carousel) carousel.scrollBy({ left: window.innerWidth < 640 ? -266 : -320, behavior: 'smooth' });
             });
         }
         if (carouselArrowRight) {
             carouselArrowRight.addEventListener('click', function() {
                 var carousel = getActiveCarousel();
-                if (carousel) carousel.scrollBy({ left: 320, behavior: 'smooth' });
+                if (carousel) carousel.scrollBy({ left: window.innerWidth < 640 ? 266 : 320, behavior: 'smooth' });
             });
         }
 

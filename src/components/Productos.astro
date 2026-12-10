@@ -29,7 +29,7 @@ const productos = [
 ];
 ---
 
-<section class="relative py-24 md:py-28 px-4 sm:px-6 overflow-hidden section-glow-top" id="productos">
+<section class="relative py-14 md:py-28 px-4 sm:px-6 overflow-hidden section-glow-top" id="productos">
 
     <!-- Ambient glow -->
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none prod-ambient-glow"
@@ -39,16 +39,16 @@ const productos = [
     <div class="max-w-6xl mx-auto relative z-10">
 
         <!-- HEADER -->
-        <div class="flex items-end justify-between mb-12" data-aos="fade-up">
+        <div class="flex items-end justify-between mb-8 md:mb-12" data-aos="fade-up">
             <div>
                 <div class="flex items-center gap-3 mb-3">
                     <div class="w-6 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]/50"></div>
                     <span class="text-[#d4af37] text-xs font-semibold tracking-widest uppercase">Lo que usamos</span>
                 </div>
-                <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] mt-2 mb-4 font-bold text-gradient leading-tight">
+                <h2 class="text-3xl sm:text-4xl md:text-6xl lg:text-[4.5rem] mt-2 mb-3 md:mb-4 font-bold text-gradient leading-tight">
                     Nuestros Favoritos
                 </h2>
-                <p class="text-[#78716c] text-sm mt-3 max-w-sm leading-relaxed">
+                <p class="text-[#78716c] text-sm mt-2 md:mt-3 max-w-sm leading-relaxed">
                     Marcas de confianza internacional para resultados impecables.
                 </p>
             </div>
@@ -62,14 +62,14 @@ const productos = [
             <div id="prodFadeRight" class="absolute -right-4 sm:-right-2 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#111110] to-transparent z-10 pointer-events-none opacity-0 transition-opacity duration-300"></div>
 
             <!-- Flecha izquierda -->
-            <button id="prodLeft" aria-label="Anterior" class="prod-arrow flex absolute left-1 sm:-left-12 md:-left-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/[0.03] backdrop-blur-[24px] backdrop-saturate-[1.4] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.05] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
+            <button id="prodLeft" aria-label="Anterior" class="prod-arrow flex absolute left-1 sm:-left-12 md:-left-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#111110]/90 md:bg-white/[0.03] md:backdrop-blur-[24px] md:backdrop-saturate-[1.4] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.05] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
                 <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
                 </svg>
             </button>
 
             <!-- Flecha derecha -->
-            <button id="prodRight" aria-label="Siguiente" class="prod-arrow flex absolute right-1 sm:-right-12 md:-right-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/[0.03] backdrop-blur-[24px] backdrop-saturate-[1.4] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.05] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
+            <button id="prodRight" aria-label="Siguiente" class="prod-arrow flex absolute right-1 sm:-right-12 md:-right-16 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#111110]/90 md:bg-white/[0.03] md:backdrop-blur-[24px] md:backdrop-saturate-[1.4] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] text-[#d4af37] transition-all duration-300 hover:bg-white/[0.05] hover:border-[#d4af37]/40 hover:scale-105 hover:shadow-[0_8px_32px_rgba(0,0,0,0.35),0_0_20px_rgba(212,175,55,0.2)]">
                 <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
@@ -101,12 +101,12 @@ const productos = [
         </div><!-- /prod-wrapper -->
 
         <!-- Paginación (Dots ultralimpios) -->
-        <div class="flex justify-center items-center gap-3 mt-10" id="prodDots" data-aos="fade-up" data-aos-delay="150">
+        <div class="flex justify-center items-center gap-3 mt-7 md:mt-10" id="prodDots" data-aos="fade-up" data-aos-delay="150">
             <!-- Los dots se generarán vía JS -->
         </div>
 
         <!-- Nota pie -->
-        <p class="text-center text-[11px] text-[#3a3835] mt-8" data-aos="fade-up" data-aos-delay="200">
+        <p class="text-center text-[11px] text-[#78716c] mt-5 md:mt-8" data-aos="fade-up" data-aos-delay="200">
             Productos sujetos a disponibilidad · Solo para uso en sucursal
         </p>
 
@@ -142,7 +142,7 @@ const productos = [
     .prod-card {
         flex-shrink: 0;
         scroll-snap-align: start;
-        width: 240px;
+        width: 195px;
         background: rgba(255, 255, 255, 0.03);
         backdrop-filter: blur(12px) saturate(1.4);
         -webkit-backdrop-filter: blur(12px) saturate(1.4);
@@ -177,7 +177,7 @@ const productos = [
     /* Zona imagen */
     .prod-img-wrap {
         width: 100%;
-        height: 240px;
+        height: 190px;
         overflow: hidden;
         background: rgba(255, 255, 255, 0.02);
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -215,10 +215,16 @@ const productos = [
 
     /* Zona texto */
     .prod-info {
-        padding: 1rem 1.15rem 1.25rem;
+        padding: 0.85rem 0.95rem 1rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
+    }
+
+    @media (min-width: 640px) {
+        .prod-info {
+            padding: 1rem 1.15rem 1.25rem;
+        }
     }
 
     .prod-brand {
@@ -325,12 +331,21 @@ const productos = [
     var fadeL  = document.getElementById('prodFadeLeft');
     var fadeR  = document.getElementById('prodFadeRight');
     var dotsContainer = document.getElementById('prodDots');
-    var STEP   = 280;
 
     if (!track) return;
 
     var cards = track.querySelectorAll('.prod-card');
     var dots = [];
+
+    function getStep() {
+        if (!cards.length) return 280;
+        var cardWidth = cards[0].getBoundingClientRect().width;
+        var trackStyle = window.getComputedStyle(track);
+        var gap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 20;
+        return cardWidth > 0 ? cardWidth + gap : 280;
+    }
+
+    var STEP = getStep();
 
     // Create dots based on total cards
     if (dotsContainer && cards.length > 0) {
@@ -339,6 +354,7 @@ const productos = [
             dot.className = 'prod-dot';
             if (i === 0) dot.classList.add('active');
             dot.addEventListener('click', function() {
+                STEP = getStep();
                 var scrollTarget = i * STEP;
                 // If it's the last few elements, just scroll to the end
                 if (i === cards.length - 1) {
@@ -366,7 +382,7 @@ const productos = [
         if (fadeR) fadeR.style.opacity = canRight ? '1' : '0';
 
         // Update dots
-        if (dots.length > 0) {
+        if (dots.length > 0 && STEP > 0) {
             // Calculate active index based on scroll position
             var activeIndex = Math.round(sl / STEP);
             if (activeIndex >= dots.length) activeIndex = dots.length - 1;
@@ -377,14 +393,19 @@ const productos = [
         }
     }
 
-    track.addEventListener('scroll', updateUI, { passive: true });
-    window.addEventListener('resize', updateUI);
-    updateUI();
-    setTimeout(updateUI, 150);
-    setTimeout(updateUI, 500);
+    function handleResize() {
+        STEP = getStep();
+        updateUI();
+    }
 
-    if (btnL) btnL.addEventListener('click', function () { track.scrollBy({ left: -STEP, behavior: 'smooth' }); });
-    if (btnR) btnR.addEventListener('click', function () { track.scrollBy({ left:  STEP, behavior: 'smooth' }); });
+    track.addEventListener('scroll', updateUI, { passive: true });
+    window.addEventListener('resize', handleResize);
+    handleResize();
+    setTimeout(handleResize, 150);
+    setTimeout(handleResize, 500);
+
+    if (btnL) btnL.addEventListener('click', function () { STEP = getStep(); track.scrollBy({ left: -STEP, behavior: 'smooth' }); });
+    if (btnR) btnR.addEventListener('click', function () { STEP = getStep(); track.scrollBy({ left:  STEP, behavior: 'smooth' }); });
 
     var isDown = false, startX, scrollLeft;
 

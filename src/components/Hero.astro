@@ -2,7 +2,7 @@
 // src/components/Hero.astro — Minimalist High-End Spa Look
 ---
 
-<section class="relative min-h-screen flex items-center justify-center text-center px-6 overflow-hidden">
+<section class="relative min-h-[92svh] md:min-h-screen flex items-center justify-center text-center px-6 overflow-hidden">
     
     <!-- Video de fondo con efecto parallax -->
     <div class="absolute inset-0 z-0 overflow-hidden bg-[#111110]">
@@ -26,28 +26,28 @@
     <div class="absolute inset-0 z-0 pointer-events-none hero-overlay"></div>
 
     <!-- Content -->
-    <div class="z-10 max-w-3xl flex flex-col items-center" data-aos="fade-up" data-aos-duration="1200">
+    <div class="z-10 max-w-3xl flex flex-col items-center">
 
 
         <!-- Badge glass -->
-        <div class="mb-8 hero-badge flex items-center gap-3" data-aos="fade-down" data-aos-delay="300">
+        <div class="mb-5 md:mb-8 hero-badge flex items-center gap-3 hero-enter">
             <span class="hero-badge-line"></span>
-            <span class="uppercase hero-badge-text drop-shadow-lg" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.2em;">Líderes en Belleza</span>
+            <span class="uppercase hero-badge-text drop-shadow-lg text-sm sm:text-base md:text-[1.1rem]" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; letter-spacing: 0.2em;">Líderes en Belleza</span>
             <span class="hero-badge-line"></span>
         </div>
 
         <!-- Título principal -->
-        <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight text-gradient" data-aos="fade-up" data-aos-delay="400">
+        <h1 class="text-[2.35rem] sm:text-5xl md:text-7xl font-bold mb-4 md:mb-6 tracking-tight leading-tight text-gradient hero-enter">
             Alta Peluquería<br class="hidden sm:block"> y Estética.
         </h1>
         
         <!-- Subtítulo descriptivo -->
-        <p class="text-lg md:text-xl mb-12 text-[#e8e6e3] font-light max-w-xl leading-loose" data-aos="fade-up" data-aos-delay="500">
+        <p class="text-base md:text-xl mb-8 md:mb-12 text-[#e8e6e3] font-light max-w-xl leading-relaxed md:leading-loose hero-enter hero-enter-delay-1">
             Un espacio diseñado para tu bienestar.<br class="hidden md:block"> Cortes clásicos y tratamientos de belleza premium.
         </p>
 
         <!-- CTA -->
-        <a href="#reservas" class="glass-btn group" data-aos="fade-up" data-aos-delay="600">
+        <a href="#reservas" class="glass-btn group hero-enter hero-enter-delay-2">
             Agendar Cita
             <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -55,7 +55,7 @@
         </a>
 
         <!-- Decorative line bottom -->
-        <div class="hero-line mt-10" data-aos="fade-up" data-aos-delay="700"></div>
+        <div class="hero-line mt-7 md:mt-10 hero-enter hero-enter-delay-3"></div>
     </div>
 
     <!-- Bottom fade -->
@@ -98,6 +98,31 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
+    }
+
+    /* ── Entrada ligera en CSS puro (no bloquea LCP ni depende de JS/AOS) ── */
+    @keyframes heroFadeUp {
+        from {
+            opacity: 0.01;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-enter {
+        animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .hero-enter-delay-1 { animation-delay: 0.08s; }
+    .hero-enter-delay-2 { animation-delay: 0.16s; }
+    .hero-enter-delay-3 { animation-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-enter {
+            animation: none;
+        }
     }
 
     /* ── Mobile ── */

@@ -84,18 +84,18 @@ const resenas = [
 ];
 ---
 
-<section class="relative py-28 md:py-36 overflow-hidden" id="resenas">
+<section class="relative py-16 md:py-36 overflow-hidden" id="resenas">
     <!-- Degradado muy sutil para dar vida sin cortes bruscos de sección -->
     <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-[#d4af37]/[0.04] to-transparent"></div>
 
     <div class="relative z-10">
 
         <!-- Encabezado -->
-        <div class="text-center mb-14 px-6" data-aos="fade-up">
-            <h2 class="text-4xl md:text-5xl font-bold mb-5 text-gradient">Lo que dicen nuestros clientes</h2>
+        <div class="text-center mb-8 md:mb-14 px-6" data-aos="fade-up">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-5 text-gradient">Lo que dicen nuestros clientes</h2>
             
             <!-- Badge Google Maps -->
-            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full glass-panel">
+            <div class="inline-flex items-center gap-3 px-4 py-2 md:px-5 md:py-2.5 rounded-full glass-panel">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -131,7 +131,7 @@ const resenas = [
             <div class="carousel-track flex gap-4 py-4 hover:[animation-play-state:paused]" id="carousel-track">
                 {/* Primer set de tarjetas */}
                 {resenas.map((r) => (
-                    <div class="carousel-card glass-panel p-5 flex flex-col flex-shrink-0 w-[270px] md:w-[310px] select-none">
+                    <div class="carousel-card glass-panel p-4 md:p-5 flex flex-col flex-shrink-0 w-[245px] md:w-[310px] select-none">
                         
                         <!-- Estrellas -->
                         <div class="flex gap-0.5 mb-3">
@@ -143,9 +143,11 @@ const resenas = [
                         </div>
 
                         <!-- Texto -->
-                        <p class="text-[#a8a29e] text-xs leading-relaxed font-light flex-1 mb-4">
-                            "{r.texto}"
-                        </p>
+                        <div class="flex-1 mb-4">
+                            <p class="text-[#a8a29e] text-xs leading-relaxed font-light line-clamp-5 md:line-clamp-none">
+                                "{r.texto}"
+                            </p>
+                        </div>
 
                         <!-- Nombre y fecha -->
                         <div class="flex items-center justify-between pt-3 border-t border-white/5">
@@ -163,7 +165,7 @@ const resenas = [
 
                 {/* Segundo set (duplicado) para hacer el loop infinito */}
                 {resenas.map((r) => (
-                    <div class="carousel-card glass-panel p-5 flex flex-col flex-shrink-0 w-[270px] md:w-[310px] select-none" aria-hidden="true">
+                    <div class="carousel-card glass-panel p-4 md:p-5 flex flex-col flex-shrink-0 w-[245px] md:w-[310px] select-none" aria-hidden="true">
                         <div class="flex gap-0.5 mb-3">
                             {Array.from({ length: 5 }).map((_, s) => (
                                 <svg class={`w-4 h-4 ${s < r.estrellas ? 'text-[#d4af37]' : 'text-[#44403c]'}`} fill="currentColor" viewBox="0 0 20 20">
@@ -171,9 +173,11 @@ const resenas = [
                                 </svg>
                             ))}
                         </div>
-                        <p class="text-[#a8a29e] text-xs leading-relaxed font-light flex-1 mb-4">
-                            "{r.texto}"
-                        </p>
+                        <div class="flex-1 mb-4">
+                            <p class="text-[#a8a29e] text-xs leading-relaxed font-light line-clamp-5 md:line-clamp-none">
+                                "{r.texto}"
+                            </p>
+                        </div>
                         <div class="flex items-center justify-between pt-3 border-t border-white/5">
                             <div class="flex items-center gap-3">
                                 <div class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-[#d4af37]"
@@ -198,9 +202,11 @@ const resenas = [
         width: max-content;
     }
 
-    /* Pausa en hover (desktop) */
-    .carousel-track:hover {
-        animation-play-state: paused;
+    /* Pausa en hover (desktop), touch o fuera de viewport */
+    .carousel-track:hover,
+    .carousel-track.is-offscreen,
+    .carousel-track.is-touch-paused {
+        animation-play-state: paused !important;
     }
 
     @keyframes scroll-carousel {
@@ -248,23 +254,37 @@ const resenas = [
 </style>
 
 <script is:inline>
-    // Ajustar velocidad basada en la cantidad de tarjetas
-    // Más tarjetas = más tiempo para verlas todas
+    // Ajustar velocidad basada en la cantidad de tarjetas y pausar fuera de viewport
     document.addEventListener('DOMContentLoaded', () => {
         const track = document.getElementById('carousel-track');
+        const section = document.getElementById('resenas');
         if (track) {
             const cardCount = track.querySelectorAll('.carousel-card').length / 2; // Dividir entre 2 porque están duplicadas
             // ~8 segundos por tarjeta para velocidad suave
             const duration = Math.max(12, cardCount * 4);
             track.style.animationDuration = duration + 's';
 
-            // Touch: pausa al tocar, reanuda al soltar
+            // Touch: pausa al tocar, reanuda al soltar (respetando visibilidad)
             track.addEventListener('touchstart', () => {
-                track.style.animationPlayState = 'paused';
+                track.classList.add('is-touch-paused');
             }, { passive: true });
             track.addEventListener('touchend', () => {
-                track.style.animationPlayState = 'running';
+                track.classList.remove('is-touch-paused');
             }, { passive: true });
+            track.addEventListener('touchcancel', () => {
+                track.classList.remove('is-touch-paused');
+            }, { passive: true });
+
+            // Pausar animación CSS cuando la sección no está en viewport
+            if (section && 'IntersectionObserver' in window) {
+                track.classList.add('is-offscreen');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        track.classList.toggle('is-offscreen', !entry.isIntersecting);
+                    });
+                }, { threshold: 0.05 });
+                observer.observe(section);
+            }
         }
     });
 </script>

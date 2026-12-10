@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import fondoBooking from '../assets/images/fondo_booking.jpg';
 ---
-<section class="relative py-28 md:py-40 px-4 sm:px-6 overflow-hidden bg-[#111110] min-h-screen flex items-center justify-center">
+<section class="relative pt-24 pb-14 md:py-40 px-4 sm:px-6 overflow-hidden bg-[#111110] min-h-screen flex items-center justify-center">
 
     <!-- Imagen de fondo animada y sutil -->
     <div class="absolute inset-0 z-0 pointer-events-none opacity-[0.12]">
-        <Image src={fondoBooking} alt="Fondo Booking" class="w-full h-full object-cover object-center bg-drift" format="webp" quality={60} />
+        <Image src={fondoBooking} alt="Fondo Booking" class="w-full h-full object-cover object-center bg-drift" width={1280} format="webp" quality={60} decoding="async" />
     </div>
     
     <!-- Gradientes de difuminado arriba y abajo -->
@@ -136,7 +136,7 @@ import fondoBooking from '../assets/images/fondo_booking.jpg';
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
                 </svg>
                 <p class="text-[12px] sm:text-[13px] leading-relaxed text-left" style="color: rgba(231,229,228,0.45);">
-                    La web solo aparta el lugar; el pago es en efectivo o terminal física en la barbería.
+                    La web solo aparta el lugar; el pago es en efectivo o terminal física en la estética.
                 </p>
             </div>
         </div>

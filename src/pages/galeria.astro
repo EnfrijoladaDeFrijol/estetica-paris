@@ -20,24 +20,27 @@ const trabajos = Object.entries(imagesGlob)
     }));
 ---
 
-<Layout>
+<Layout
+    title="Galería de Trabajos | Estética París"
+    description="Explora nuestra galería de trabajos en Estética París Narvarte: cortes, colorimetría, balayage y estilos diseñados a tu medida."
+>
 
     <!-- ═══ HERO ═══ -->
-    <section class="relative pt-40 pb-20 md:pt-48 md:pb-28 px-6 text-center overflow-hidden">
+    <section class="relative pt-28 pb-12 md:pt-48 md:pb-28 px-6 text-center overflow-hidden">
         <!-- Decorative glow -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.07),transparent_70%)] pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-3xl mx-auto" data-aos="fade-up">
-            <p class="text-[#d4af37] uppercase tracking-[0.3em] text-xs md:text-sm font-light mb-5">Estética París</p>
-            <h1 class="text-5xl md:text-6xl lg:text-7xl text-gradient leading-tight mb-6">
+            <p class="text-[#d4af37] uppercase tracking-[0.3em] text-xs md:text-sm font-light mb-4 md:mb-5">Estética París</p>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-gradient leading-tight mb-4 md:mb-6">
                 Galería de Trabajos
             </h1>
-            <p class="text-gray-400 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto">
+            <p class="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto">
                 Cada imagen refleja nuestro compromiso con la excelencia. Explora los estilos que definen a Estética París.
             </p>
 
             <!-- Botón Volver al inicio -->
-            <div class="flex justify-center mt-10 md:mt-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex justify-center mt-7 md:mt-12" data-aos="fade-up" data-aos-delay="200">
                 <a href="/#galeria" class="glass-btn group">
                     <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -48,12 +51,12 @@ const trabajos = Object.entries(imagesGlob)
         </div>
 
         <!-- Separador dorado -->
-        <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/25 to-transparent mt-20"></div>
+        <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/25 to-transparent mt-12 md:mt-20"></div>
     </section>
 
 
     <!-- ═══ GRID DINÁMICO ═══ -->
-    <section class="px-4 sm:px-6 pb-28 md:pb-36 mt-10">
+    <section class="px-4 sm:px-6 pb-16 md:pb-36 mt-6 md:mt-10">
         <div class="max-w-[90rem] w-full mx-auto" id="galeria-grid-container">
             <div class="galeria-grid-dynamic" id="galeria-grid">
                 {trabajos.map((item, idx) => (
@@ -140,7 +143,6 @@ const trabajos = Object.entries(imagesGlob)
             </div>
 
         </div>
-    </div>
     </div>
 
 

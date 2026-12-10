@@ -8,6 +8,21 @@ import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import '@fontsource/inter/latin-300.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
+
+interface Props {
+    title?: string;
+    description?: string;
+    canonical?: string;
+}
+
+const defaultTitle = 'Estética París | Alta Peluquería y Estética en Narvarte';
+const defaultDescription = 'Estética París: Alta peluquería y estética con años de experiencia en la colonia Narvarte. Expertos en colorimetría, tratamientos capilares, cortes en tendencia y atención personalizada para realzar tu belleza.';
+
+const {
+    title = defaultTitle,
+    description = defaultDescription,
+    canonical = new URL(Astro.url.pathname, Astro.site || 'https://parisnarvarte.com').href,
+} = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
@@ -15,26 +30,26 @@ import '@fontsource/inter/latin-500.css';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO Básico -->
-    <title>Estética París | Alta Peluquería y Estética en Narvarte</title>
-    <meta name="description" content="Estética París: Alta peluquería y estética con años de experiencia en la colonia Narvarte. Expertos en colorimetría, tratamientos capilares, cortes en tendencia y atención personalizada para realzar tu belleza.">
+    <title>{title}</title>
+    <meta name="description" content={description}>
     <meta name="keywords" content="alta peluquería, estética, salón de belleza, Narvarte, colorimetría, tratamientos capilares, cortes de cabello, Ciudad de México">
-    <link rel="canonical" href="https://parisnarvarte.com/" />
+    <link rel="canonical" href={canonical} />
     <meta name="robots" content="index, follow">
     
     <!-- Open Graph / Redes Sociales -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://parisnarvarte.com/">
-    <meta property="og:title" content="Estética París | Alta Peluquería y Estética en Narvarte">
-    <meta property="og:description" content="Alta peluquería y estética local con años de experiencia. Expertos en colorimetría, tratamientos capilares y atención personalizada.">
+    <meta property="og:url" content={canonical}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
     <!-- Usamos el póster o logo como imagen al compartir -->
     <meta property="og:image" content="https://parisnarvarte.com/images/fondo_local.webp">
     <meta property="og:locale" content="es_MX">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://parisnarvarte.com/">
-    <meta name="twitter:title" content="Estética París | Alta Peluquería y Estética en Narvarte">
-    <meta name="twitter:description" content="Alta peluquería y estética local con años de experiencia. Expertos en colorimetría, tratamientos capilares y atención personalizada.">
+    <meta name="twitter:url" content={canonical}>
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
     <meta name="twitter:image" content="https://parisnarvarte.com/images/fondo_local.webp">
     
     <!-- Precarga de recursos clave para el First Contentful Paint -->
@@ -62,7 +77,9 @@ import '@fontsource/inter/latin-500.css';
 
 
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" /></noscript>
 
     <style is:inline>
         /* ═══════════════════════════════════════════
@@ -279,6 +296,8 @@ import '@fontsource/inter/latin-500.css';
                 box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
             }
             .glass-btn {
+                padding: 0.7rem 1.65rem;
+                font-size: 0.82rem;
                 backdrop-filter: blur(10px) saturate(1.2);
                 -webkit-backdrop-filter: blur(10px) saturate(1.2);
                 background: rgba(255, 255, 255, 0.05);
@@ -287,8 +306,16 @@ import '@fontsource/inter/latin-500.css';
                     0 2px 16px rgba(0, 0, 0, 0.2),
                     inset 0 1px 0 rgba(255, 255, 255, 0.05);
             }
+            .icon-circle {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
             .glow-orb {
                 display: none !important;
+            }
+            .bg-noise {
+                display: none !important;
+                background-image: none;
             }
         }
         
@@ -341,7 +368,7 @@ import '@fontsource/inter/latin-500.css';
 
     <!-- WhatsApp — Dark Glass -->
     <a href="https://wa.me/522461415946?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20cita%20o%20pedir%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" id="whatsapp-btn" aria-label="Contactar por WhatsApp"
-       class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full transition-all duration-300 hover:scale-105 group"
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center sm:gap-2 w-12 h-12 p-0 sm:w-auto sm:h-auto sm:px-5 sm:py-3 rounded-full transition-all duration-300 hover:scale-105 group"
        style="background: rgba(34, 197, 94, 0.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(34, 197, 94, 0.25); box-shadow: 0 4px 20px rgba(34, 197, 94, 0.1); transform: translateZ(0); will-change: transform;">
         <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
